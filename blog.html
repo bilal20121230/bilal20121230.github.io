@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html class="billy.net">
+
+<head class="billy.net">
+
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>
+		Billy - 博客 </title>
+	<link rel="icon" href="./static/img/logo.png">
+	<meta name="description" content="一个正在努力的人">
+	<meta name="keywords" content="billy,碧拉黎的主页,billy的引导页,实验室">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	<link rel="stylesheet" href="./static/css/root.css">
+	<link rel="stylesheet" href="./static/css/style.css">
+	<style>
+		/* 实验室页面专属样式 */
+
+		/* 移动端适配 */
+		@media (max-width: 800px) {
+			.billy-left {
+				display: none;
+			}
+			
+			.billy-right {
+				width: 100%;
+				padding: 15px;
+				padding-top: 60px;
+			}
+			
+			.lab-grid {
+				grid-template-columns: repeat(2, 1fr) !important;
+				gap: 12px;
+			}
+			
+			.lab-card {
+				padding: 18px;
+				border-radius: 12px 16px 14px 18px;
+			}
+			
+			.lab-card-icon {
+				font-size: 2em;
+				margin-bottom: 10px;
+			}
+			
+			.lab-card h3 {
+				font-size: 1em;
+				margin-bottom: 6px;
+			}
+			
+			.lab-card p {
+				font-size: 0.85em;
+				line-height: 1.4;
+			}
+			
+			.lab-title {
+				font-size: 2em;
+				margin-bottom: 8px;
+			}
+			
+			.lab-subtitle {
+				font-size: 0.85em;
+				margin-bottom: 20px;
+			}
+			
+			.lab-section-title {
+				font-size: 1.1em;
+				margin: 25px 0 15px 0;
+			}
+			
+			.back-btn {
+				top: 15px;
+				left: 15px;
+				padding: 6px 12px;
+				font-size: 0.85em;
+				border-radius: 20px;
+			}
+			
+			.header-icons {
+				top: 15px;
+				right: 15px;
+				gap: 10px;
+			}
+			
+			.theme-toggle-btn {
+				width: 36px;
+				height: 36px;
+				font-size: 1em;
+			}
+			
+			.github-btn {
+				width: 36px;
+				height: 36px;
+				font-size: 1em;
+			}
+			
+			.timeline-item {
+				padding: 12px 15px;
+				margin-left: 20px;
+				margin-bottom: 12px;
+			}
+			
+			.timeline-item::before {
+				left: -26px;
+				width: 10px;
+				height: 10px;
+			}
+			
+			.timeline-item h4 {
+				font-size: 0.95em;
+				margin-bottom: 4px;
+			}
+			
+			.timeline-item p {
+				font-size: 0.8em;
+			}
+			
+			.timeline-item .date {
+				font-size: 0.75em;
+			}
+		}
+		
+		@media (max-width: 480px) {
+			.billy-right {
+				padding: 10px;
+				padding-top: 50px;
+			}
+			
+			.lab-card {
+				padding: 15px;
+			}
+			
+			.lab-card-icon {
+				font-size: 1.8em;
+				margin-bottom: 8px;
+			}
+			
+			.lab-card h3 {
+				font-size: 0.95em;
+			}
+			
+			.lab-card p {
+				font-size: 0.8em;
+			}
+			
+			.lab-title {
+				font-size: 1.8em;
+			}
+			
+			.lab-subtitle {
+				font-size: 0.8em;
+			}
+			
+			.lab-section-title {
+				font-size: 1em;
+				margin: 20px 0 12px 0;
+			}
+		}
+
+
+		/* 更有个人风格的调整 */
+		.lab-title {
+			font-family: "Pacifico", cursive;
+			font-size: 2.2em;
+			transform: rotate(-1deg);
+		}
+		
+		.lab-subtitle {
+			transform: rotate(0.5deg);
+			font-style: italic;
+		}
+		
+		.lab-card {
+			border-radius: 16px 20px 18px 22px;
+			transform: rotate(var(--rotate, 0deg));
+			transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+		}
+		
+		.lab-card:nth-child(odd) {
+			--rotate: -0.5deg;
+		}
+		
+		.lab-card:nth-child(even) {
+			--rotate: 0.5deg;
+		}
+		
+		.lab-card:hover {
+			transform: translateY(-8px) scale(1.02) rotate(0deg);
+		}
+		
+		.lab-section-title {
+			font-family: "Pacifico", cursive;
+			font-size: 1.3em;
+			transform: rotate(-0.5deg);
+		}
+
+
+		/* 自定义背景效果 - 纯黑色背景 */
+		body::before {
+			content: "";
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: #000000;
+			z-index: -2;
+		}
+		
+		body::after {
+			content: "";
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: transparent;
+			z-index: -1;
+		}
+		
+		/* 让原背景透明，用我们自定义的 */
+		body {
+			background: #000000 !important;
+			overflow-x: hidden;
+		}
+		
+		html {
+			overflow-x: hidden;
+		}
+
+		.lab-header {
+			text-align: center;
+			margin-bottom: 30px;
+		}
+		
+		.lab-title {
+			font-size: 2.5em;
+			font-weight: bold;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+			margin-bottom: 10px;
+			animation: titleGlow 3s ease-in-out infinite;
+		}
+		
+		@keyframes titleGlow {
+			0%, 100% { filter: brightness(1); }
+			50% { filter: brightness(1.2); }
+		}
+		
+		.lab-subtitle {
+			font-size: 0.9em;
+			opacity: 0.7;
+			margin-bottom: 20px;
+		}
+		
+		.back-home {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 8px 20px;
+			background: rgba(255, 255, 255, 0.1);
+			border-radius: 20px;
+			backdrop-filter: blur(10px);
+			text-decoration: none;
+			color: inherit;
+			font-size: 0.85em;
+			transition: all 0.3s ease;
+			margin-bottom: 20px;
+		}
+		
+		.back-home:hover {
+			background: rgba(255, 255, 255, 0.2);
+			transform: translateX(-5px);
+		}
+		
+		.lab-section {
+			margin-bottom: 40px;
+		}
+		
+		.lab-section-title {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			font-size: 1.3em;
+			font-weight: bold;
+			margin-bottom: 20px;
+			padding-bottom: 10px;
+			border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+		}
+		
+		.lab-section-title svg {
+			width: 24px;
+			height: 24px;
+		}
+		
+		.lab-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+			gap: 20px;
+		}
+		
+		.lab-card {
+			background: rgba(255, 255, 255, 0.05);
+			backdrop-filter: blur(10px);
+			border-radius: 15px;
+			padding: 20px;
+			text-align: center;
+			transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+			cursor: pointer;
+			border: 1px solid rgba(255, 255, 255, 0.1);
+			position: relative;
+			overflow: hidden;
+		}
+		
+		.lab-card::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: -100%;
+			width: 100%;
+			height: 100%;
+			background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+			transition: left 0.5s ease;
+		}
+		
+		.lab-card:hover::before {
+			left: 100%;
+		}
+		
+		.lab-card:hover {
+			transform: translateY(-8px) scale(1.02);
+			box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+			border-color: rgba(102, 126, 234, 0.5);
+		}
+		
+		.lab-card-icon {
+			font-size: 3em;
+			margin-bottom: 15px;
+			display: block;
+			transition: transform 0.3s ease;
+		}
+		
+		.lab-card:hover .lab-card-icon {
+			transform: scale(1.2) rotate(5deg);
+		}
+		
+		.lab-card h3 {
+			font-size: 1.1em;
+			margin-bottom: 8px;
+			font-weight: 600;
+		}
+		
+		.lab-card p {
+			font-size: 0.8em;
+			opacity: 0.7;
+			line-height: 1.4;
+		}
+		
+		.lab-card .coming-soon {
+			position: absolute;
+			top: 10px;
+			right: 10px;
+			background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+			color: white;
+			font-size: 0.65em;
+			padding: 3px 10px;
+			border-radius: 10px;
+			animation: pulse 2s ease-in-out infinite;
+		}
+		
+		@keyframes pulse {
+			0%, 100% { opacity: 1; }
+			50% { opacity: 0.7; }
+		}
+		
+		/* 粒子背景 */
+		#particles-canvas {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			pointer-events: none;
+			z-index: 0;
+			opacity: 0.3;
+		}
+		
+		.billy-main {
+			position: relative;
+			z-index: 1;
+		}
+		
+		/* 浮动装饰元素 */
+		.floating-shape {
+			position: fixed;
+			border-radius: 50%;
+			filter: blur(60px);
+			opacity: 0.3;
+			animation: float 20s ease-in-out infinite;
+			pointer-events: none;
+			z-index: 0;
+		}
+		
+		.shape1 {
+			width: 300px;
+			height: 300px;
+			background: #667eea;
+			top: 10%;
+			left: 10%;
+			animation-delay: 0s;
+		}
+		
+		.shape2 {
+			width: 400px;
+			height: 400px;
+			background: #764ba2;
+			bottom: 10%;
+			right: 10%;
+			animation-delay: -7s;
+		}
+		
+		.shape3 {
+			width: 200px;
+			height: 200px;
+			background: #f093fb;
+			top: 50%;
+			left: 50%;
+			animation-delay: -14s;
+		}
+		
+		@keyframes float {
+			0%, 100% { transform: translate(0, 0) scale(1); }
+			25% { transform: translate(50px, -50px) scale(1.1); }
+			50% { transform: translate(-30px, 30px) scale(0.9); }
+			75% { transform: translate(-50px, -30px) scale(1.05); }
+		}
+		
+		/* 时间线样式 */
+		.timeline {
+			position: relative;
+			padding-left: 30px;
+		}
+		
+		.timeline::before {
+			content: '';
+			position: absolute;
+			left: 10px;
+			top: 0;
+			bottom: 0;
+			width: 2px;
+			background: linear-gradient(to bottom, #667eea, #764ba2, #f093fb);
+		}
+		
+		.timeline-item {
+			position: relative;
+			margin-bottom: 25px;
+			padding: 15px;
+			background: rgba(255, 255, 255, 0.05);
+			border-radius: 10px;
+			backdrop-filter: blur(10px);
+			transition: all 0.3s ease;
+		}
+		
+		.timeline-item:hover {
+			background: rgba(255, 255, 255, 0.1);
+			transform: translateX(10px);
+		}
+		
+		.timeline-item::before {
+			content: '';
+			position: absolute;
+			left: -25px;
+			top: 20px;
+			width: 12px;
+			height: 12px;
+			border-radius: 50%;
+			background: #667eea;
+			box-shadow: 0 0 10px #667eea;
+		}
+		
+		.timeline-item h4 {
+			font-size: 0.95em;
+			margin-bottom: 5px;
+			color: #667eea;
+		}
+		
+		.timeline-item p {
+			font-size: 0.8em;
+			opacity: 0.8;
+		}
+		
+		.timeline-item .date {
+			font-size: 0.7em;
+			opacity: 0.5;
+			margin-top: 5px;
+		}
+		
+		/* 留言板样式 */
+		.message-board {
+			background: rgba(255, 255, 255, 0.05);
+			backdrop-filter: blur(10px);
+			border-radius: 16px 20px 18px 22px;
+			padding: 20px;
+			border: 1px solid rgba(255, 255, 255, 0.1);
+		}
+		
+		.message-input-area {
+			margin-bottom: 20px;
+		}
+		
+		#messageInput {
+			width: 100%;
+			background: rgba(255, 255, 255, 0.05);
+			border: 1px solid rgba(255, 255, 255, 0.1);
+			border-radius: 12px;
+			padding: 12px 15px;
+			color: inherit;
+			font-size: 0.9em;
+			font-family: inherit;
+			resize: vertical;
+			min-height: 80px;
+			transition: all 0.3s ease;
+			box-sizing: border-box;
+		}
+		
+		#messageInput:focus {
+			outline: none;
+			border-color: rgba(102, 126, 234, 0.5);
+			background: rgba(255, 255, 255, 0.08);
+		}
+		
+		#messageInput::placeholder {
+			opacity: 0.5;
+		}
+		
+		#submitMessage {
+			margin-top: 10px;
+			padding: 10px 25px;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+			border: none;
+			border-radius: 20px;
+			font-size: 0.85em;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			font-family: inherit;
+		}
+		
+		#submitMessage:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+		}
+		
+		#submitMessage:active {
+			transform: translateY(0);
+		}
+		
+		.message-list {
+			display: flex;
+			flex-direction: column;
+			gap: 15px;
+		}
+		
+		.message-item {
+			background: rgba(255, 255, 255, 0.03);
+			border-radius: 12px;
+			padding: 15px;
+			border: 1px solid rgba(255, 255, 255, 0.05);
+			transition: all 0.3s ease;
+			animation: messageFadeIn 0.5s ease;
+		}
+		
+		@keyframes messageFadeIn {
+			from {
+				opacity: 0;
+				transform: translateY(10px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+		
+		.message-item:hover {
+			background: rgba(255, 255, 255, 0.06);
+			border-color: rgba(102, 126, 234, 0.2);
+		}
+		
+		.message-content {
+			font-size: 0.9em;
+			line-height: 1.6;
+			margin-bottom: 8px;
+			word-break: break-word;
+		}
+		
+		.message-time {
+			font-size: 0.75em;
+			opacity: 0.5;
+			text-align: right;
+		}
+		.message-actions {
+			display: inline-block;
+			margin-left: 10px;
+		}
+		
+		.message-edit-btn,
+		.message-delete-btn {
+			background: none;
+			border: none;
+			color: inherit;
+			opacity: 0.5;
+			font-size: 0.85em;
+			cursor: pointer;
+			padding: 2px 6px;
+			border-radius: 4px;
+			transition: all 0.3s ease;
+			font-family: inherit;
+		}
+		
+		.message-edit-btn:hover {
+			opacity: 1;
+			background: rgba(102, 126, 234, 0.2);
+		}
+		
+		.message-delete-btn:hover {
+			opacity: 1;
+			background: rgba(245, 87, 108, 0.2);
+		}
+		
+		.message-empty {
+			text-align: center;
+			opacity: 0.5;
+			font-size: 0.85em;
+			padding: 30px 0;
+		}
+	</style>
+</head>
+
+<body>
+	<!-- 浮动装饰形状 -->
+	<div class="floating-shape shape1"></div>
+	<div class="floating-shape shape2"></div>
+	<div class="floating-shape shape3"></div>
+	
+	<!-- 粒子画布 -->
+	<canvas id="particles-canvas"></canvas>
+	
+	<div id="billy-loading">
+		<div id="billy-loading-center">
+		</div>
+	</div>
+	<div class="billy-filter"></div>
+
+	<div class="billy-main">
+		<div class="billy-left">
+			<div class="logo" style="background-image: url('static/img/logo.png');">
+				<img style="position: absolute;top:-15%;left:-10%;width: 120%; aspect-ratio: 1/1;"
+					src="static/img/logokuang.png">
+			</div>
+			<div class="left-div left-des">
+				<div class="left-des-item"><svg t="1705773709627" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1478"><path d="M512 249.976471c-99.388235 0-180.705882 81.317647-180.705882 180.705882s81.317647 180.705882 180.705882 180.705882 180.705882-81.317647 180.705882-180.705882-81.317647-180.705882-180.705882-180.705882z m0 301.17647c-66.258824 0-120.470588-54.211765-120.470588-120.470588s54.211765-120.470588 120.470588-120.470588 120.470588 54.211765 120.470588 120.470588-54.211765 120.470588-120.470588 120.470588z" p-id="1479"></path><path d="M512 39.152941c-216.847059 0-391.529412 174.682353-391.529412 391.529412 0 349.364706 391.529412 572.235294 391.529412 572.235294s391.529412-222.870588 391.529412-572.235294c0-216.847059-174.682353-391.529412-391.529412-391.529412z m0 891.482353C424.658824 873.411765 180.705882 686.682353 180.705882 430.682353c0-183.717647 147.576471-331.294118 331.294118-331.294118s331.294118 147.576471 331.294118 331.294118c0 256-243.952941 442.729412-331.294112 499.952941z" p-id="1480"></path></svg>China xinjiang
+				</div>
+				<div class="left-des-item"><svg t="1705773906032" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2474"><path d="M729.6 234.666667H294.4V157.866667a51.2 51.2 0 0 1 51.2-51.2h332.8a51.2 51.2 0 0 1 51.2 51.2v76.8z m179.2 51.2a51.2 51.2 0 0 1 51.2 51.2v512a51.2 51.2 0 0 1-51.2 51.2H115.2a51.2 51.2 0 0 1-51.2-51.2v-512a51.2 51.2 0 0 1 51.2-51.2h793.557333z m-768 172.032c0 16.384 13.312 29.696 29.696 29.696h683.008a29.696 29.696 0 1 0 0-59.392H170.410667a29.696 29.696 0 0 0-29.696 29.696z m252.416 118.784c0 16.384 13.312 29.696 29.696 29.696h178.176a29.696 29.696 0 1 0 0-59.392H422.912a29.738667 29.738667 0 0 0-29.696 29.696z" p-id="2475"></path></svg>Sias</div>
+			</div>
+			<div class="left-div left-tag">
+				<div class="left-tag-item">博客
+				</div>
+				<div class="left-tag-item">前端
+				</div>
+				<div class="left-tag-item">生活
+				</div>
+				<div class="left-tag-item">学习
+				</div>
+				<div class="left-tag-item">笔记
+				</div>
+				<div class="left-tag-item">思考
+				</div>
+				<div class="left-tag-item">成长
+				</div>
+			</div>
+			<div class="left-div left-line">
+				<div class="left-line-item">
+					<div class="left-line-item-top">
+						<div class="left-line-dot"></div>
+						<div class="left-line-text">2025</div>
+					</div>
+					<div class="left-line-item-bottom">
+						博客上线
+					</div>
+				</div>
+				<div class="left-line-item">
+					<div class="left-line-item-top">
+						<div class="left-line-dot"></div>
+						<div class="left-line-text">2024</div>
+					</div>
+					<div class="left-line-item-bottom">
+						开始学前端
+					</div>
+				</div>
+				<div class="left-line-item">
+					<div class="left-line-item-top">
+						<div class="left-line-dot"></div>
+						<div class="left-line-text">2023</div>
+					</div>
+					<div class="left-line-item-bottom">
+						第一次接触编程
+					</div>
+				</div>
+				<div class="left-line-item">
+					<div class="left-line-item-top">
+						<div class="left-line-dot"></div>
+						<div class="left-line-text">...</div>
+					</div>
+					<div class="left-line-item-bottom">
+						...
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="billy-right">
+			<header>
+				<div class="lab-header">
+					<a href="./index.html" class="back-home">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<path d="M19 12H5M12 19l-7-7 7-7"/>
+						</svg>
+						返回主页
+					</a>
+					<h1 class="lab-title">📝 博客</h1>
+					<p class="lab-subtitle">记录生活与技术，分享思考与成长</p>
+				</div>
+
+				<div class="iconContainer">
+					<a class="iconItem" onclick="" href="https://github.com/bilal20121230" target="_blank">
+						<svg t="1704870335945" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2487">
+                            <path d="M511.6 76.3C264.3 76.2 64 276.4 64 523.5 64 718.9 189.3 885 363.8 946c23.5 5.9 19.9-10.8 19.9-22.2v-77.5c-135.7 15.9-141.2-73.9-150.3-88.9C215 726 171.5 718 184.5 703c30.9-15.9 62.4 4 98.9 57.9 26.4 39.1 77.9 32.5 104 26 5.7-23.5 17.9-44.5 34.7-60.8-140.6-25.2-199.2-111-199.2-213 0-49.5 16.3-95 48.3-131.7-20.4-60.5 1.9-112.3 4.9-120 58.1-5.2 118.5 41.6 123.2 45.3 33-8.9 70.7-13.6 112.9-13.6 42.4 0 80.2 4.9 113.5 13.9 11.3-8.6 67.3-48.8 121.3-43.9 2.9 7.7 24.7 58.3 5.5 118 32.4 36.8 48.9 82.7 48.9 132.3 0 102.2-59 188.1-200 212.9 23.5 23.2 38.1 55.4 38.1 91v112.5c0.8 9 0 17.9 15 17.9 177.1-59.7 304.6-227 304.6-424.1 0-247.2-200.4-447.3-447.5-447.3z"  p-id="2488"></path>
+                        </svg>
+						<div class="iconTip">Github</div>
+					</a>
+					<a class="switch" href="javascript:void(0)">
+						<div class="onoffswitch">
+							<input type="checkbox" name="onoffswitch" class="onoffswitch-checkbox" id="myonoffswitch" checked>
+							<label class="onoffswitch-label" for="myonoffswitch">
+								<span class="onoffswitch-inner"></span>
+								<span class="onoffswitch-switch"></span>
+							</label>
+						</div>
+					</a>
+				</div>
+			</header>
+
+			<content>
+				<!-- 最新文章 -->
+				<div class="lab-section">
+					<div class="lab-section-title">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+							<polyline points="14 2 14 8 20 8"/>
+							<line x1="16" y1="13" x2="8" y2="13"/>
+							<line x1="16" y1="17" x2="8" y2="17"/>
+							<polyline points="10 9 9 9 8 9"/>
+						</svg>
+						最新文章
+					</div>
+					<div class="lab-grid">
+						<div class="lab-card">
+							<span class="lab-card-icon">📖</span>
+							<h3>前端学习笔记</h3>
+							<p>从零开始学习前端的心得体会</p>
+						</div>
+						<div class="lab-card">
+							<span class="lab-card-icon">🎮</span>
+							<h3>游戏开发心得</h3>
+							<p>做贪吃蛇和俄罗斯方块的经验分享</p>
+						</div>
+						<div class="lab-card">
+							<span class="coming-soon">敬请期待</span>
+							<span class="lab-card-icon">💡</span>
+							<h3>CSS技巧</h3>
+							<p>一些实用的CSS小技巧</p>
+						</div>
+						<div class="lab-card">
+							<span class="coming-soon">敬请期待</span>
+							<span class="lab-card-icon">⚡</span>
+							<h3>性能优化</h3>
+							<p>网站性能优化的一些方法</p>
+						</div>
+					</div>
+				</div>
+				<div class="lab-section">
+				<!-- 生活随笔 -->
+				<div class="lab-section">
+					<div class="lab-section-title">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+						</svg>
+						生活随笔
+					</div>
+					<div class="lab-grid">
+						<div class="lab-card">
+							<span class="lab-card-icon">🎓</span>
+							<h3>大学生活</h3>
+							<p>记录校园里的点点滴滴</p>
+						</div>
+						<div class="lab-card">
+							<span class="lab-card-icon">✈️</span>
+							<h3>旅行日记</h3>
+							<p>去过的地方和感受</p>
+						</div>
+						<div class="lab-card">
+							<span class="coming-soon">敬请期待</span>
+							<span class="lab-card-icon">📚</span>
+							<h3>读书笔记</h3>
+							<p>读过的书和思考</p>
+						</div>
+						<div class="lab-card">
+							<span class="coming-soon">敬请期待</span>
+							<span class="lab-card-icon">🎬</span>
+							<h3>电影分享</h3>
+							<p>看过的好电影推荐</p>
+						</div>
+					</div>
+				</div>
+				<!-- 学习记录 -->
+				<div class="lab-section">
+					<div class="lab-section-title">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+							<path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+						</svg>
+						学习记录
+					</div>
+					<div class="lab-grid">
+						<div class="lab-card">
+							<span class="lab-card-icon">📄</span>
+							<h3>HTML入门</h3>
+							<p>HTML基础知识总结</p>
+						</div>
+						<div class="lab-card">
+							<span class="lab-card-icon">🎨</span>
+							<h3>CSS进阶</h3>
+							<p>CSS技巧和最佳实践</p>
+						</div>
+						<div class="lab-card">
+							<span class="coming-soon">敬请期待</span>
+							<span class="lab-card-icon">⚙️</span>
+							<h3>JavaScript学习</h3>
+							<p>JS学习笔记</p>
+						</div>
+						<div class="lab-card">
+							<span class="coming-soon">敬请期待</span>
+							<span class="lab-card-icon">🚀</span>
+							<h3>项目实战</h3>
+							<p>做项目的经验总结</p>
+						</div>
+					</div>
+				</div>
+
+				<!-- 特殊（给我喜欢的人） -->
+				<div class="lab-section">
+					<div class="lab-section-title">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+						</svg>
+						特殊<span style="opacity: 0.7; font-size: 0.85em; margin-left: 6px;">（给我喜欢的人）</span>
+					</div>
+					<div class="message-board">
+						<div class="message-input-area">
+							<textarea id="messageInput" placeholder="写下你想说的话..." rows="3"></textarea>
+							<button id="submitMessage" onclick="addMessage()">发送留言</button>
+						</div>
+						<div class="message-list" id="messageList">
+						</div>
+					</div>
+				</div>
+
+				<!-- 博客归档 -->
+				<div class="lab-section">
+					<div class="lab-section-title">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+						</svg>
+						博客归档
+					</div>
+					<div class="timeline">
+						<div class="timeline-item">
+							<h4>🎉 博客正式上线</h4>
+							<p>创建了专属博客页面，记录生活与技术</p>
+							<div class="date">2025年10月</div>
+						</div>
+						<div class="timeline-item">
+							<h4>📝 第一篇文章</h4>
+							<p>前端学习笔记发布</p>
+							<div class="date">2025年10月</div>
+						</div>
+						<div class="timeline-item">
+							<h4>🎮 游戏开发心得</h4>
+							<p>分享做游戏的经验</p>
+							<div class="date">2025年10月</div>
+						</div>
+						<div class="timeline-item">
+							<h4>💡 开始学习前端</h4>
+							<p>踏入前端的世界，开始探索HTML、CSS、JavaScript</p>
+							<div class="date">2024年</div>
+						</div>
+					</div>
+				</div>
+		</div>
+	</div>
+
+	<script src="./static/js/script.js"></script>
+	<script>
+		// 强制隐藏加载动画
+		window.addEventListener("load", function() {
+			setTimeout(function() {
+				document.getElementById("billy-loading").style.display = "none";
+			}, 300);
+		});
+	</script>
+
+	<script>
+	<script>
+		// 实验室页面深色模式切换
+		(function() {
+			function getCookie(name) {
+				var value = "; " + document.cookie;
+				var parts = value.split("; " + name + "=");
+				if (parts.length == 2) return parts.pop().split(";").shift();
+			}
+			
+			function setCookie(name, value, days) {
+				var expires = "";
+				if (days) {
+					var date = new Date();
+					date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+					expires = "; expires=" + date.toUTCString();
+				}
+				document.cookie = name + "=" + (value || "") + expires + "; path=/";
+			}
+			
+			var html = document.querySelector("html");
+			var themeState = getCookie("themeState") || "Dark";
+			var Checkbox = document.getElementById("myonoffswitch");
+			
+			function changeTheme(theme) {
+				html.dataset.theme = theme;
+				setCookie("themeState", theme, 365);
+				themeState = theme;
+			}
+			
+			if (Checkbox) {
+				Checkbox.addEventListener("change", function () {
+					if (themeState == "Dark") {
+						changeTheme("Light");
+						Checkbox.checked = true;
+					} else {
+						changeTheme("Dark");
+						Checkbox.checked = false;
+					}
+				});
+				
+				if (themeState == "Dark") {
+					Checkbox.checked = false;
+				} else {
+					Checkbox.checked = true;
+				}
+			}
+			
+			changeTheme(themeState);
+		})();
+	</script>
+
+	<script>
+		// 粒子背景效果
+		(function() {
+
+			const canvas = document.getElementById('particles-canvas');
+			const ctx = canvas.getContext('2d');
+			let particles = [];
+			let animationId;
+			
+			function resizeCanvas() {
+				canvas.width = window.innerWidth;
+				canvas.height = window.innerHeight;
+			}
+			
+			function createParticles() {
+				particles = [];
+				const particleCount = Math.floor((canvas.width * canvas.height) / 15000);
+				
+				for (let i = 0; i < particleCount; i++) {
+					particles.push({
+						x: Math.random() * canvas.width,
+						y: Math.random() * canvas.height,
+						size: Math.random() * 3 + 1,
+						speedX: (Math.random() - 0.5) * 0.5,
+						speedY: (Math.random() - 0.5) * 0.5,
+						opacity: Math.random() * 0.5 + 0.2
+					});
+				}
+			}
+			
+			function drawParticles() {
+				ctx.clearRect(0, 0, canvas.width, canvas.height);
+				
+				particles.forEach((particle, index) => {
+					ctx.beginPath();
+					ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+					ctx.fillStyle = `rgba(102, 126, 234, ${particle.opacity})`;
+					ctx.fill();
+					
+					// 连线
+					particles.slice(index + 1).forEach(otherParticle => {
+						const dx = particle.x - otherParticle.x;
+						const dy = particle.y - otherParticle.y;
+						const distance = Math.sqrt(dx * dx + dy * dy);
+						
+						if (distance < 120) {
+							ctx.beginPath();
+							ctx.moveTo(particle.x, particle.y);
+							ctx.lineTo(otherParticle.x, otherParticle.y);
+							ctx.strokeStyle = `rgba(102, 126, 234, ${0.15 * (1 - distance / 120)})`;
+							ctx.stroke();
+						}
+					});
+					
+					particle.x += particle.speedX;
+					particle.y += particle.speedY;
+					
+					if (particle.x < 0 || particle.x > canvas.width) particle.speedX *= -1;
+					if (particle.y < 0 || particle.y > canvas.height) particle.speedY *= -1;
+				});
+				
+				animationId = requestAnimationFrame(drawParticles);
+			}
+			
+			// 鼠标交互
+			let mouseX = -1000;
+			let mouseY = -1000;
+			
+			document.addEventListener('mousemove', (e) => {
+				mouseX = e.clientX;
+				mouseY = e.clientY;
+			});
+			
+			// 鼠标吸引粒子效果
+			function updateParticlesWithMouse() {
+				particles.forEach(particle => {
+					const dx = mouseX - particle.x;
+					const dy = mouseY - particle.y;
+					const distance = Math.sqrt(dx * dx + dy * dy);
+					
+					if (distance < 150) {
+						const force = (150 - distance) / 150;
+						particle.x += dx * force * 0.02;
+						particle.y += dy * force * 0.02;
+					}
+				});
+			}
+			
+			// 重写drawParticles加入鼠标效果
+			function drawParticlesWithMouse() {
+				ctx.clearRect(0, 0, canvas.width, canvas.height);
+				
+				updateParticlesWithMouse();
+				
+				particles.forEach((particle, index) => {
+					ctx.beginPath();
+					ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+					ctx.fillStyle = `rgba(102, 126, 234, ${particle.opacity})`;
+					ctx.fill();
+					
+					particles.slice(index + 1).forEach(otherParticle => {
+						const dx = particle.x - otherParticle.x;
+						const dy =particle.y - otherParticle.y;
+						const distance = Math.sqrt(dx * dx + dy * dy);
+						
+						if (distance < 120) {
+							ctx.beginPath();
+							ctx.moveTo(particle.x, particle.y);
+							ctx.lineTo(otherParticle.x, otherParticle.y);
+							ctx.strokeStyle = `rgba(102, 126, 234, ${0.15 * (1 - distance / 120)})`;
+							ctx.stroke();
+						}
+					});
+					
+					particle.x += particle.speedX;
+					particle.y += particle.speedY;
+					
+					if (particle.x < 0 || particle.x > canvas.width) particle.speedX *= -1;
+					if (particle.y < 0 || particle.y > canvas.height) particle.speedY *= -1;
+				});
+				
+				animationId = requestAnimationFrame(drawParticlesWithMouse);
+			}
+			
+			window.addEventListener('resize', () => {
+				resizeCanvas();
+				createParticles();
+			});
+			
+			resizeCanvas();
+			createParticles();
+			drawParticlesWithMouse();
+		})();
+		
+		// 卡片入场动画
+		document.addEventListener('DOMContentLoaded', function() {
+			const cards = document.querySelectorAll('.lab-card');
+			cards.forEach((card, index) => {
+				card.style.opacity = '0';
+				card.style.transform = 'translateY(30px)';
+				card.style.transition = 'all 0.5s ease';
+				
+				setTimeout(() => {
+					card.style.opacity = '1';
+					card.style.transform = 'translateY(0)';
+				}, 100 + index * 80);
+			});
+			
+			const timelineItems = document.querySelectorAll('.timeline-item');
+			timelineItems.forEach((item, index) => {
+				item.style.opacity = '0';
+				item.style.transform = 'translateX(-20px)';
+				item.style.transition = 'all 0.5s ease';
+				
+				setTimeout(() => {
+					item.style.opacity = '1';
+					item.style.transform = 'translateX(0)';
+				}, 300 + index * 100);
+			});
+		});
+	</script>
+
+	<script>
+		// 留言板功能 - GitHub API云端存储版本
+(function() {
+    // 处理中文的Base64编码
+    function b64EncodeUnicode(str) {
+        return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function(match, p1) {
+            return String.fromCharCode(parseInt(p1, 16));
+        }));
+    }
+    
+    function b64DecodeUnicode(str) {
+        return decodeURIComponent(atob(str).split('').map(function(c) {
+            return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+        }).join(''));
+    }
+    
+    const messageInput = document.getElementById('messageInput');
+    const submitMessage = document.getElementById('submitMessage');
+    const messageList = document.getElementById('messageList');
+    
+    // GitHub配置
+    const GITHUB_CONFIG = {
+        username: 'bilal20121230',
+        repo: 'blog-messages',
+        token: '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',
+        filePath: 'messages.json'
+    };
+    
+    // 当前文件的sha（用于更新文件）
+    let currentFileSha = null;
+    
+    // 格式化时间
+    function formatTime(date) {
+        const year = date.getFullYear();
+        const month = date.getMonth() + 1;
+        const day = date.getDate();
+        const hours = date.getHours().toString().padStart(2, '0');
+        const minutes = date.getMinutes().toString().padStart(2, '0');
+        return year + '年' + month + '月' + day + '日 ' + hours + ':' + minutes;
+    }
+    
+    // HTML转义，防止XSS
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+    
+    // 处理中文的Base64编码
+    function b64EncodeUnicode(str) {
+        return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function(match, p1) {
+            return String.fromCharCode(parseInt(p1, 16));
+        }));
+    }
+    
+    function b64DecodeUnicode(str) {
+        return decodeURIComponent(atob(str).split('').map(function(c) {
+            return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+        }).join(''));
+    }
+    
+    // 从GitHub获取留言
+    async function fetchMessages() {
+        try {
+            const response = await fetch(
+                'https://api.github.com/repos/' + GITHUB_CONFIG.username + '/' + GITHUB_CONFIG.repo + '/contents/' + GITHUB_CONFIG.filePath,
+                {
+                    headers: {
+                        'Accept': 'application/vnd.github.v3+json',
+                        'Authorization': 'token ' + GITHUB_CONFIG.token
+                    }
+                }
+            );
+            
+            if (response.status === 404) {
+                return [];
+            }
+            
+            if (!response.ok) {
+                throw new Error('获取留言失败');
+            }
+            
+            const data = await response.json();
+            currentFileSha = data.sha;
+            
+            const content = b64DecodeUnicode(data.content);
+            return JSON.parse(content);
+        } catch (e) {
+            console.error('获取留言失败:', e);
+            // 在页面上显示错误
+            const errorDiv = document.createElement('div');
+            errorDiv.style.color = 'red';
+            errorDiv.style.padding = '10px';
+            errorDiv.style.background = 'rgba(255,0,0,0.1)';
+            errorDiv.style.borderRadius = '8px';
+            errorDiv.style.marginBottom = '10px';
+            errorDiv.textContent = '获取留言失败: ' + e.message;
+            messageList.parentNode.insertBefore(errorDiv, messageList);
+            const localMessages = localStorage.getItem('blog_messages_backup');
+            return localMessages ? JSON.parse(localMessages) : [];
+        }
+    }
+    
+    // 保存留言到GitHub
+    async function saveMessages(messages) {
+        try {
+            const content = b64EncodeUnicode(JSON.stringify(messages, null, 2));
+            
+            const response = await fetch(
+                'https://api.github.com/repos/' + GITHUB_CONFIG.username + '/' + GITHUB_CONFIG.repo + '/contents/' + GITHUB_CONFIG.filePath,
+                {
+                    method: 'PUT',
+                    headers: {
+                        'Accept': 'application/vnd.github.v3+json',
+                        'Authorization': 'token ' + GITHUB_CONFIG.token,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: '更新留言',
+                        content: content,
+                        sha: currentFileSha
+                    })
+                }
+            );
+            
+            if (!response.ok) {
+                const errorText = await response.text();
+                throw new Error('保存失败: ' + response.status + ' ' + errorText);
+            }
+            
+            const data = await response.json();
+            currentFileSha = data.content.sha;
+            
+            localStorage.setItem('blog_messages_backup', JSON.stringify(messages));
+            
+            return true;
+        } catch (e) {
+            console.error('保存留言失败:', e);
+            // 在页面上显示错误
+            const errorDiv = document.createElement('div');
+            errorDiv.style.color = 'red';
+            errorDiv.style.padding = '10px';
+            errorDiv.style.background = 'rgba(255,0,0,0.1)';
+            errorDiv.style.borderRadius = '8px';
+            errorDiv.style.marginBottom = '10px';
+            errorDiv.textContent = '错误: ' + e.message;
+            messageList.parentNode.insertBefore(errorDiv, messageList);
+            localStorage.setItem('blog_messages_backup', JSON.stringify(messages));
+            return false;
+        }
+    }
+    
+    // 渲染留言列表
+    async function renderMessages() {
+        messageList.innerHTML = '<div class="message-empty">加载中...</div>';
+        
+        const messages = await fetchMessages();
+        
+        if (messages.length === 0) {
+            messageList.innerHTML = '<div class="message-empty">还没有留言，写下第一条吧～</div>';
+            return;
+        }
+        
+        const sortedMessages = [...messages].sort((a, b) => b.id - a.id);
+        
+        messageList.innerHTML = sortedMessages.map(msg =>
+            '<div class="message-item" data-id="' + msg.id + '">' +
+                '<div class="message-content">' + escapeHtml(msg.content) + '</div>' +
+                '<div class="message-time">' +
+                    msg.time +
+                    '<span class="message-actions">' +
+                        '<button class="message-edit-btn" onclick="editMessage(' + msg.id + ')">编辑</button>' +
+                        '<button class="message-delete-btn" onclick="deleteMessage(' + msg.id + ')">删除</button>' +
+                    '</span>' +
+                '</div>' +
+            '</div>'
+        ).join('');
+    }
+    
+    // 添加新留言
+    window.addMessage = async function() {
+        const content = messageInput.value.trim();
+        
+        if (!content) {
+            messageInput.focus();
+            return;
+        }
+        
+        submitMessage.disabled = true;
+        submitMessage.textContent = '发送中...';
+        
+        const now = new Date();
+        const newMessage = {
+            id: now.getTime(),
+            content: content,
+            time: formatTime(now)
+        };
+        
+        const messages = await fetchMessages();
+        messages.push(newMessage);
+        
+        const success = await saveMessages(messages);
+        
+        if (success) {
+            messageInput.value = '';
+        } else {
+            alert('保存失败，已保存到本地备份');
+        }
+        
+        submitMessage.disabled = false;
+        submitMessage.textContent = '发送留言';
+        
+        renderMessages();
+    };
+    
+    // 删除留言
+    window.deleteMessage = async function(id) {
+        if (!confirm('确定要删除这条留言吗？')) {
+            return;
+        }
+        
+        const messages = await fetchMessages();
+        const newMessages = messages.filter(msg => msg.id !== id);
+        
+        const success = await saveMessages(newMessages);
+        
+        if (!success) {
+            alert('删除失败');
+        }
+        
+        renderMessages();
+    };
+    
+    // 编辑留言
+    window.editMessage = async function(id) {
+        const messages = await fetchMessages();
+        const message = messages.find(msg => msg.id === id);
+        
+        if (!message) {
+            return;
+        }
+        
+        const newContent = prompt('编辑留言：', message.content);
+        
+        if (newContent === null || newContent.trim() === '') {
+            return;
+        }
+        
+        message.content = newContent.trim();
+        message.editTime = formatTime(new Date());
+        
+        const success = await saveMessages(messages);
+        
+        if (!success) {
+            alert('修改失败');
+        }
+        
+        renderMessages();
+    };
+    
+    // 绑定事件
+    submitMessage.addEventListener('click', window.addMessage);
+    
+    // 按Ctrl+Enter发送
+    messageInput.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.key === 'Enter') {
+            window.addMessage();
+        }
+    });
+    
+    // 页面加载时渲染留言
+    document.addEventListener('DOMContentLoaded', function() {
+        renderMessages();
+    });
+})();
+
+
+	</script>
+</body>
+
+</html>
