@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>扫雷</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+            overflow: hidden;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            font-family: Arial, sans-serif;
+        }
+        #game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #top-bar {
+            width: min(92vw, 360px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        #restart {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #fff;
+            background-color: #000;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 14px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #restart:active { background-color: #333; }
+        #board {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            gap: 3px;
+            width: min(92vw, 360px);
+            aspect-ratio: 1 / 1;
+            background-color: #ddd;
+            padding: 5px;
+            border: 2px solid #000;
+            border-radius: 8px;
+            touch-action: none;
+        }
+        .cell {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: clamp(12px, 3.4vw, 18px);
+            border-radius: 4px;
+            background-color: #eee;
+            color: #333;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .cell.open {
+            background-color: #fff;
+            border-color: #ddd;
+            cursor: default;
+        }
+        .cell.flag { color: #000; }
+        .cell.mine { background-color: #000; color: #fff; }
+        .n1 { color: #333; } .n2 { color: #555; } .n3 { color: #777; }
+        .n4 { color: #999; } .n5 { color: #555; } .n6 { color: #777; }
+        .n7 { color: #333; } .n8 { color: #555; }
+        #message {
+            width: min(92vw, 360px);
+            font-size: 14px;
+            color: #666;
+            margin-top: 10px;
+            text-align: center;
+            min-height: 20px;
+        }
+        #instructions {
+            font-size: 13px;
+            color: #666;
+            margin-top: 6px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <div id="top-bar">
+            <span id="mines">剩雷: 10</span>
+            <button id="restart">重新开始</button>
+            <span id="timer">时间: 0</span>
+        </div>
+        <div id="board"></div>
+        <div id="message"></div>
+        <div id="instructions">点击翻开格子 · 右键 / 长按插旗</div>
+    </div>
+
+    <script>
+        const ROWS = 9, COLS = 9, MINES = 10;
+        const boardEl = document.getElementById('board');
+        const minesEl = document.getElementById('mines');
+        const timerEl = document.getElementById('timer');
+        const messageEl = document.getElementById('message');
+
+        let mineSet, revealed, flagged, nums, firstClick, over, timer, seconds;
+
+        function init() {
+            mineSet = new Set();
+            revealed = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
+            flagged = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
+            nums = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+            firstClick = true;
+            over = false;
+            seconds = 0;
+            messageEl.textContent = '';
+            clearInterval(timer);
+            timerEl.textContent = '时间: 0';
+            render();
+            updateMines();
+        }
+
+        function placeMines(safeR, safeC) {
+            while (mineSet.size < MINES) {
+                const r = Math.floor(Math.random() * ROWS);
+                const c = Math.floor(Math.random() * COLS);
+                if (r === safeR && c === safeC) continue;
+                mineSet.add(r + ',' + c);
+            }
+            for (let r = 0; r < ROWS; r++) {
+                for (let c = 0; c < COLS; c++) {
+                    if (mineSet.has(r + ',' + c)) continue;
+                    nums[r][c] = neighbors(r, c).filter(([nr, nc]) => mineSet.has(nr + ',' + nc)).length;
+                }
+            }
+        }
+
+        function neighbors(r, c) {
+            const out = [];
+            for (let dr = -1; dr <= 1; dr++) {
+                for (let dc = -1; dc <= 1; dc++) {
+                    if (dr === 0 && dc === 0) continue;
+                    const nr = r + dr, nc = c + dc;
+                    if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS) out.push([nr, nc]);
+                }
+            }
+            return out;
+        }
+
+        function updateMines() {
+            const flags = flagged.flat().filter(Boolean).length;
+            minesEl.textContent = '剩雷: ' + (MINES - flags);
+        }
+
+        function render() {
+            boardEl.innerHTML = '';
+            for (let r = 0; r < ROWS; r++) {
+                for (let c = 0; c < COLS; c++) {
+                    const btn = document.createElement('div');
+                    btn.className = 'cell';
+                    btn.dataset.r = r;
+                    btn.dataset.c = c;
+                    if (revealed[r][c]) {
+                        btn.classList.add('open');
+                        if (mineSet.has(r + ',' + c)) {
+                            btn.classList.add('mine');
+                            btn.textContent = '✹';
+                        } else if (nums[r][c] > 0) {
+                            btn.textContent = nums[r][c];
+                            btn.classList.add('n' + nums[r][c]);
+                        }
+                    } else if (flagged[r][c]) {
+                        btn.classList.add('flag');
+                        btn.textContent = '⚑';
+                    }
+                    boardEl.appendChild(btn);
+                }
+            }
+        }
+
+        function startTimer() {
+            clearInterval(timer);
+            timer = setInterval(() => {
+                seconds++;
+                timerEl.textContent = '时间: ' + seconds;
+            }, 1000);
+        }
+
+        function reveal(r, c) {
+            if (revealed[r][c] || flagged[r][c] || over) return;
+            if (firstClick) {
+                placeMines(r, c);
+                firstClick = false;
+                startTimer();
+            }
+            if (mineSet.has(r + ',' + c)) {
+                over = true;
+                clearInterval(timer);
+                revealed[r][c] = true;
+                revealAllMines();
+                messageEl.textContent = '踩到雷了！点击重新开始。';
+                render();
+                return;
+            }
+            const stack = [[r, c]];
+            while (stack.length) {
+                const [cr, cc] = stack.pop();
+                if (revealed[cr][cc] || flagged[cr][cc]) continue;
+                revealed[cr][cc] = true;
+                if (nums[cr][cc] === 0) {
+                    neighbors(cr, cc).forEach(([nr, nc]) => {
+                        if (!revealed[nr][nc] && !mineSet.has(nr + ',' + nc)) stack.push([nr, nc]);
+                    });
+                }
+            }
+            checkWin();
+            render();
+            updateMines();
+        }
+
+        function revealAllMines() {
+            mineSet.forEach(key => {
+                const [r, c] = key.split(',').map(Number);
+                revealed[r][c] = true;
+            });
+        }
+
+        function toggleFlag(r, c) {
+            if (revealed[r][c] || over) return;
+            flagged[r][c] = !flagged[r][c];
+            render();
+            updateMines();
+        }
+
+        function checkWin() {
+            const safeTotal = ROWS * COLS - MINES;
+            const opened = revealed.flat().filter(Boolean).length - [...mineSet].length;
+            if (opened >= safeTotal) {
+                over = true;
+                clearInterval(timer);
+                messageEl.textContent = '恭喜扫雷成功！用时 ' + seconds + ' 秒。';
+            }
+        }
+
+        boardEl.addEventListener('click', (e) => {
+            const cell = e.target.closest('.cell');
+            if (!cell) return;
+            reveal(Number(cell.dataset.r), Number(cell.dataset.c));
+        });
+
+        boardEl.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            const cell = e.target.closest('.cell');
+            if (!cell) return;
+            toggleFlag(Number(cell.dataset.r), Number(cell.dataset.c));
+        });
+
+        // 移动端长按插旗
+        let pressTimer = null, longPressed = false;
+        boardEl.addEventListener('touchstart', (e) => {
+            const cell = e.target.closest('.cell');
+            if (!cell) return;
+            longPressed = false;
+            const r = Number(cell.dataset.r), c = Number(cell.dataset.c);
+            pressTimer = setTimeout(() => {
+                longPressed = true;
+                toggleFlag(r, c);
+                if (navigator.vibrate) navigator.vibrate(30);
+            }, 500);
+        }, { passive: true });
+        boardEl.addEventListener('touchend', (e) => {
+            clearTimeout(pressTimer);
+            if (longPressed) {
+                e.preventDefault();
+                longPressed = false;
+            }
+        });
+        boardEl.addEventListener('touchmove', () => clearTimeout(pressTimer), { passive: true });
+
+        document.getElementById('restart').addEventListener('click', init);
+
+        init();
+    </script>
+</body>
+</html>

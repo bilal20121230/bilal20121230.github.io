@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>记忆翻牌</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+            overflow: hidden;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            font-family: Arial, sans-serif;
+        }
+        #game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #top-bar {
+            width: min(92vw, 360px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        #restart {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #fff;
+            background-color: #000;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 14px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #restart:active { background-color: #333; }
+        #board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            width: min(92vw, 360px);
+        }
+        .card {
+            aspect-ratio: 1 / 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: clamp(22px, 7vw, 34px);
+            border-radius: 8px;
+            background-color: #333;
+            color: #fff;
+            cursor: pointer;
+            border: 2px solid #000;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .card.flip {
+            background-color: #fff;
+            color: #000;
+            cursor: default;
+        }
+        .card.match {
+            background-color: #fff;
+            color: #747bff;
+            border-color: #747bff;
+            cursor: default;
+        }
+        #message {
+            width: min(92vw, 360px);
+            font-size: 14px;
+            color: #666;
+            margin-top: 10px;
+            text-align: center;
+            min-height: 20px;
+        }
+        #instructions {
+            font-size: 13px;
+            color: #666;
+            margin-top: 6px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <div id="top-bar">
+            <span id="moves">步数: 0</span>
+            <button id="restart">重新开始</button>
+            <span id="pairs">配对: 0 / 6</span>
+        </div>
+        <div id="board"></div>
+        <div id="message"></div>
+        <div id="instructions">翻开两张相同的牌即可配对</div>
+    </div>
+
+    <script>
+        const SYMBOLS = ['🍎', '🌙', '⭐', '🎈', '🍀', '🌊'];
+        const boardEl = document.getElementById('board');
+        const movesEl = document.getElementById('moves');
+        const pairsEl = document.getElementById('pairs');
+        const messageEl = document.getElementById('message');
+
+        let deck, first, second, lock, matches, moves;
+
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function init() {
+            deck = shuffle(SYMBOLS.concat(SYMBOLS));
+            first = null;
+            second = null;
+            lock = false;
+            matches = 0;
+            moves = 0;
+            messageEl.textContent = '';
+            movesEl.textContent = '步数: 0';
+            pairsEl.textContent = '配对: 0 / 6';
+            render();
+        }
+
+        function render() {
+            boardEl.innerHTML = '';
+            deck.forEach((sym, i) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.dataset.index = i;
+                card.textContent = '?';
+                boardEl.appendChild(card);
+            });
+        }
+
+        function updateStats() {
+            movesEl.textContent = '步数: ' + moves;
+            pairsEl.textContent = '配对: ' + matches + ' / 6';
+        }
+
+        function flipCard(card) {
+            const i = Number(card.dataset.index);
+            card.textContent = deck[i];
+            card.classList.add('flip');
+            return i;
+        }
+
+        boardEl.addEventListener('click', (e) => {
+            const card = e.target.closest('.card');
+            if (!card || lock || card.classList.contains('flip') || card.classList.contains('match')) return;
+
+            if (!first) {
+                first = card;
+                flipCard(card);
+                return;
+            }
+
+            moves++;
+            second = card;
+            flipCard(card);
+            updateStats();
+
+            const a = Number(first.dataset.index);
+            const b = Number(second.dataset.index);
+
+            if (deck[a] === deck[b]) {
+                first.classList.add('match');
+                second.classList.add('match');
+                first = second = null;
+                matches++;
+                updateStats();
+                if (matches === SYMBOLS.length) {
+                    messageEl.textContent = '全部配对成功！共用 ' + moves + ' 步。';
+                }
+            } else {
+                lock = true;
+                const f = first, s = second;
+                setTimeout(() => {
+                    f.classList.remove('flip');
+                    s.classList.remove('flip');
+                    f.textContent = '?';
+                    s.textContent = '?';
+                    first = second = null;
+                    lock = false;
+                }, 800);
+            }
+        });
+
+        document.getElementById('restart').addEventListener('click', init);
+
+        init();
+    </script>
+</body>
+</html>

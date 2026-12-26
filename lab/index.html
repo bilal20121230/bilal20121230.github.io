@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html class="billy.net">
+
+<head class="billy.net">
+
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>
+		Billy - 实验室 </title>
+	<link rel="icon" href="../static/img/logo.webp">
+	<meta name="description" content="一个正在努力的人">
+	<meta name="keywords" content="billy,碧拉黎的主页,billy的引导页,实验室">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	<link rel="stylesheet" href="../static/css/root.css?v=9">
+	<link rel="stylesheet" href="../static/css/style.css?v=9">
+<style>
+	/* 实验室页面专属布局，视觉与主页保持一致 */
+
+	.lab-header {
+		text-align: center;
+		margin-bottom: 25px;
+	}
+
+	.lab-title {
+		font-size: 2em;
+		font-weight: normal;
+		color: var(--item_left_title_color);
+		margin: 0 0 10px 0;
+	}
+
+	.lab-subtitle {
+		font-size: 0.9em;
+		color: var(--item_left_text_color);
+		opacity: 0.75;
+	}
+
+	.back-home {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 8px 18px;
+		background: var(--item_bg_color);
+		border-radius: 20px;
+		backdrop-filter: blur(var(--card_filter));
+		-webkit-backdrop-filter: blur(var(--card_filter));
+		text-decoration: none;
+		color: var(--item_left_title_color);
+		font-size: 0.85em;
+		margin-bottom: 18px;
+		transition: background-color 0.2s ease, transform 0.2s ease;
+	}
+
+	.back-home:hover {
+		background: var(--item_hover_color);
+		transform: translateX(-5px);
+	}
+
+	.lab-section {
+		margin-bottom: 35px;
+	}
+
+	.lab-section-title {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 1.1em;
+		font-weight: 600;
+		color: var(--item_left_title_color);
+		margin-bottom: 18px;
+	}
+
+	.lab-section-title svg {
+		width: 20px;
+		height: 20px;
+	}
+
+	.lab-grid {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 7px;
+	}
+
+	/* 卡片：对齐主页 projectItem 视觉 */
+	.lab-card {
+		position: relative;
+		flex: 1 1 calc(25% - 15px);
+		min-width: 200px;
+		display: flex;
+		flex-direction: column;
+		background: var(--item_bg_color);
+		border-radius: 8px;
+		padding: 15px;
+		height: 100px;
+		backdrop-filter: blur(var(--card_filter));
+		-webkit-backdrop-filter: blur(var(--card_filter));
+		text-decoration: none;
+		transition: background-color 0.2s ease, box-shadow 0.3s ease, transform 0.3s ease;
+	}
+
+	.lab-card:hover {
+		box-shadow: 0 8px 16px -4px #2c2d300c;
+		transform: translateY(-2px);
+	}
+
+	.lab-card-icon {
+		display: inline-flex;
+		margin-bottom: 8px;
+		color: var(--purple_text_color);
+	}
+
+	.lab-card-icon svg {
+		width: 22px;
+		height: 22px;
+	}
+
+	.lab-card h3 {
+		font-size: 16px;
+		font-weight: normal;
+		margin: 0 0 6px 0;
+		color: var(--item_left_title_color);
+	}
+
+	.lab-card p {
+		font-size: 12px;
+		line-height: 1.4;
+		margin: 0;
+		color: var(--item_left_text_color);
+	}
+
+	.lab-card .coming-soon {
+		position: absolute;
+		top: 10px;
+		right: 10px;
+		background: var(--item_hover_color);
+		color: var(--item_left_title_color);
+		font-size: 0.65em;
+		padding: 3px 10px;
+		border-radius: 10px;
+	}
+
+	/* 实验日志时间线 */
+	.timeline {
+		position: relative;
+		padding-left: 30px;
+	}
+
+	.timeline::before {
+		content: '';
+		position: absolute;
+		left: 10px;
+		top: 0;
+		bottom: 0;
+		width: 2px;
+		background: var(--item_bg_color);
+	}
+
+	.timeline-item {
+		position: relative;
+		margin-bottom: 20px;
+		padding: 15px;
+		background: var(--item_bg_color);
+		border-radius: 8px;
+		backdrop-filter: blur(var(--card_filter));
+		-webkit-backdrop-filter: blur(var(--card_filter));
+	}
+
+	.timeline-item::before {
+		content: '';
+		position: absolute;
+		left: -25px;
+		top: 20px;
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		background: var(--item_left_title_color);
+	}
+
+	.timeline-item h4 {
+		font-size: 0.95em;
+		margin-bottom: 5px;
+		color: var(--item_left_title_color);
+	}
+
+	.timeline-item p {
+		font-size: 0.8em;
+		color: var(--item_left_text_color);
+	}
+
+	.timeline-item .date {
+		font-size: 0.7em;
+		opacity: 0.6;
+		margin-top: 5px;
+	}
+
+	@media (max-width: 800px) {
+		.billy-left {
+			display: none;
+		}
+		.billy-right {
+			width: 100%;
+			padding: 15px;
+			padding-top: 60px;
+		}
+		.lab-card {
+			flex: 1 1 100%;
+			min-width: 0;
+			height: auto;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.lab-title {
+			font-size: 1.6em;
+		}
+		.lab-section-title {
+			font-size: 1em;
+		}
+	}
+</style>
+</head>
+
+<body>
+	<div id="billy-loading">
+		<div id="billy-loading-center">
+		</div>
+	</div>
+	<div class="billy-bg" aria-hidden="true"></div>
+	<div class="billy-filter"></div>
+
+	<div class="billy-main">
+		<div class="billy-left">
+			<div class="logo" style="background-image: url('../static/img/logo.webp');">
+				<img style="position:absolute;top:2%;left:17.5%;transform:rotate(-37deg);transform-origin:bottom center;width:65%;aspect-ratio:120/80;"
+					src="../static/img/hat.svg">
+			</div>
+			<div class="left-div left-des">
+				<div class="left-des-item"><svg t="1705773709627" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1478"><path d="M512 249.976471c-99.388235 0-180.705882 81.317647-180.705882 180.705882s81.317647 180.705882 180.705882 180.705882 180.705882-81.317647 180.705882-180.705882-81.317647-180.705882-180.705882-180.705882z m0 301.17647c-66.258824 0-120.470588-54.211765-120.470588-120.470588s54.211765-120.470588 120.470588-120.470588 120.470588 54.211765 120.470588 120.470588-54.211765 120.470588-120.470588 120.470588z" p-id="1479"></path><path d="M512 39.152941c-216.847059 0-391.529412 174.682353-391.529412 391.529412 0 349.364706 391.529412 572.235294 391.529412 572.235294s391.529412-222.870588 391.529412-572.235294c0-216.847059-174.682353-391.529412-391.529412-391.529412z m0 891.482353C424.658824 873.411765 180.705882 686.682353 180.705882 430.682353c0-183.717647 147.576471-331.294118 331.294118-331.294118s331.294118 147.576471 331.294118 331.294118c0 256-243.952941 442.729412-331.294112 499.952941z" p-id="1480"></path></svg>China xinjiang
+				</div>
+				<div class="left-des-item"><svg t="1705773906032" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2474"><path d="M729.6 234.666667H294.4V157.866667a51.2 51.2 0 0 1 51.2-51.2h332.8a51.2 51.2 0 0 1 51.2 51.2v76.8z m179.2 51.2a51.2 51.2 0 0 1 51.2 51.2v512a51.2 51.2 0 0 1-51.2 51.2H115.2a51.2 51.2 0 0 1-51.2-51.2v-512a51.2 51.2 0 0 1 51.2-51.2h793.557333z m-768 172.032c0 16.384 13.312 29.696 29.696 29.696h683.008a29.696 29.696 0 1 0 0-59.392H170.410667a29.696 29.696 0 0 0-29.696 29.696z m252.416 118.784c0 16.384 13.312 29.696 29.696 29.696h178.176a29.696 29.696 0 1 0 0-59.392H422.912a29.738667 29.738667 0 0 0-29.696 29.696z" p-id="2475"></path></svg>Sias</div>
+			</div>
+			<div class="left-div left-tag">
+				<div class="left-tag-item">HTML
+				</div>
+				<div class="left-tag-item">CSS
+				</div>
+				<div class="left-tag-item">JavaScript
+				</div>
+				<div class="left-tag-item">Canvas
+				</div>
+				<div class="left-tag-item">动画
+				</div>
+				<div class="left-tag-item">创意
+				</div>
+				<div class="left-tag-item">实验
+				</div>
+			</div>
+			<div class="left-div left-line">
+				<div class="left-line-item">
+					<div class="left-line-item-top">
+						<div class="left-line-dot"></div>
+						<div class="left-line-text">2025</div>
+					</div>
+					<div class="left-line-item-bottom">
+						实验室上线
+					</div>
+				</div>
+				<div class="left-line-item">
+					<div class="left-line-item-top">
+						<div class="left-line-dot"></div>
+						<div class="left-line-text">2024</div>
+					</div>
+					<div class="left-line-item-bottom">
+						开始学前端
+					</div>
+				</div>
+				<div class="left-line-item">
+					<div class="left-line-item-top">
+						<div class="left-line-dot"></div>
+						<div class="left-line-text">2023</div>
+					</div>
+					<div class="left-line-item-bottom">
+						第一次接触编程
+					</div>
+				</div>
+				<div class="left-line-item">
+					<div class="left-line-item-top">
+						<div class="left-line-dot"></div>
+						<div class="left-line-text">...</div>
+					</div>
+					<div class="left-line-item-bottom">
+						...
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="billy-right">
+			<header>
+				<div class="lab-header">
+					<a class='back-home' href='/'>
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<path d="M19 12H5M12 19l-7-7 7-7"/>
+						</svg>
+						返回主页
+					</a>
+					<h1 class="lab-title">实验室</h1>
+					<p class="lab-subtitle">收集有趣的HTML作品，探索前端的无限可能</p>
+				</div>
+
+				<div class="iconContainer">
+					<a class="iconItem" onclick="" href="https://github.com/bilal20121230" target="_blank">
+						<svg t="1704870335945" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2487">
+                            <path d="M511.6 76.3C264.3 76.2 64 276.4 64 523.5 64 718.9 189.3 885 363.8 946c23.5 5.9 19.9-10.8 19.9-22.2v-77.5c-135.7 15.9-141.2-73.9-150.3-88.9C215 726 171.5 718 184.5 703c30.9-15.9 62.4 4 98.9 57.9 26.4 39.1 77.9 32.5 104 26 5.7-23.5 17.9-44.5 34.7-60.8-140.6-25.2-199.2-111-199.2-213 0-49.5 16.3-95 48.3-131.7-20.4-60.5 1.9-112.3 4.9-120 58.1-5.2 118.5 41.6 123.2 45.3 33-8.9 70.7-13.6 112.9-13.6 42.4 0 80.2 4.9 113.5 13.9 11.3-8.6 67.3-48.8 121.3-43.9 2.9 7.7 24.7 58.3 5.5 118 32.4 36.8 48.9 82.7 48.9 132.3 0 102.2-59 188.1-200 212.9 23.5 23.2 38.1 55.4 38.1 91v112.5c0.8 9 0 17.9 15 17.9 177.1-59.7 304.6-227 304.6-424.1 0-247.2-200.4-447.3-447.5-447.3z"  p-id="2488"></path>
+                        </svg>
+						<div class="iconTip">Github</div>
+					</a>
+					<a class="switch" href="javascript:void(0)">
+						<div class="onoffswitch">
+							<input type="checkbox" name="onoffswitch" class="onoffswitch-checkbox" id="myonoffswitch" checked>
+							<label class="onoffswitch-label" for="myonoffswitch">
+								<span class="onoffswitch-inner"></span>
+								<span class="onoffswitch-switch"></span>
+							</label>
+						</div>
+					</a>
+				</div>
+			</header>
+
+			<content>
+				<!-- 趣味游戏区 -->
+				<div class="lab-section">
+					<div class="lab-section-title">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<rect x="2" y="6" width="20" height="12" rx="2"/>
+							<circle cx="8" cy="12" r="2"/>
+							<path d="M15 10h.01M18 10h.01M15 14h.01M18 14h.01"/>
+						</svg>
+						趣味游戏
+					</div>
+					<div class="lab-grid">
+						<a class='lab-card' href='/snake-game' target='_blank'>
+							<span class="lab-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><circle cx="15" cy="10" r="1.4"/><circle cx="17" cy="12" r="1.4"/><path d="M7 6h10a5 5 0 0 1 5 5v1a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5v-1a5 5 0 0 1 5-5z"/></svg></span>
+							<h3>贪吃蛇</h3>
+							<p>经典像素风贪吃蛇游戏，看看你能得多少分</p>
+						</a>
+						<a class='lab-card' href='/tetris-game' target='_blank'>
+							<span class="lab-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+							<h3>俄罗斯方块</h3>
+							<p>经典俄罗斯方块，回忆童年的味道</p>
+						</a>
+						<div class="lab-card">
+							<span class="coming-soon">敬请期待</span>
+							<span class="lab-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg></span>
+							<h3>2048</h3>
+							<p>数字合成小游戏，挑战你的最高分</p>
+						</div>
+						<div class="lab-card">
+							<span class="coming-soon">敬请期待</span>
+							<span class="lab-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13" r="5"/><path d="M15 8l4-4"/><path d="M16 4h3v3"/></svg></span>
+							<h3>扫雷</h3>
+							<p>经典Windows扫雷，考验你的逻辑</p>
+						</div>
+						<a class='lab-card' href='/ashen-vesper' target='_blank'>
+							<span class="lab-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/><path d="M17 4l.7 1.8L19.5 6.5l-1.8.7L17 9l-.7-1.8L14.5 6.5l1.8-.7z"/></svg></span>
+							<h3>Ashen Vesper</h3>
+							<p>月夜城堡 · WebGL 氛围互动场景</p>
+						</a>
+					</div>
+				</div>
+
+				<!-- 创意实验区 -->
+				<div class="lab-section">
+					<div class="lab-section-title">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<path d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+						</svg>
+						创意实验
+					</div>
+					<div class="lab-grid">
+						<div class="lab-card">
+							<span class="coming-soon">敬请期待</span>
+							<span class="lab-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg></span>
+							<h3>粒子特效</h3>
+							<p>Canvas粒子动画，鼠标交互效果</p>
+						</div>
+						<div class="lab-card">
+							<span class="coming-soon">敬请期待</span>
+							<span class="lab-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" opacity="0.3"/></svg></span>
+							<h3>渐变生成器</h3>
+							<p>在线生成漂亮的渐变色，一键复制代码</p>
+						</div>
+						<div class="lab-card">
+							<span class="coming-soon">敬请期待</span>
+							<span class="lab-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L18 9l-3-3L5 16z"/><path d="M14 5l3 3"/></svg></span>
+							<h3>画板</h3>
+							<p>在线涂鸦画板，支持多种画笔颜色</p>
+						</div>
+						<div class="lab-card">
+							<span class="coming-soon">敬请期待</span>
+							<span class="lab-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9z"/><path d="M12 11l8-4.5M12 11L4 6.5M12 11v9"/></svg></span>
+							<h3>3D立方体</h3>
+							<p>CSS 3D变换，旋转的立方体动画</p>
+						</div>
+					</div>
+				</div>
+
+				<!-- 实用工具区 -->
+				<div class="lab-section">
+					<div class="lab-section-title">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+						</svg>
+						实用工具
+					</div>
+					<div class="lab-grid">
+						<div class="lab-card">
+							<span class="coming-soon">敬请期待</span>
+							<span class="lab-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v16l-4-4H6z"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="13" y2="12"/></svg></span>
+							<h3>便签</h3>
+							<p>在线便签工具，数据保存在本地</p>
+						</div>
+						<div class="lab-card">
+							<span class="coming-soon">敬请期待</span>
+							<span class="lab-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/></svg></span>
+							<h3>番茄钟</h3>
+							<p>番茄工作法计时器，提高效率</p>
+						</div>
+						<div class="lab-card">
+							<span class="coming-soon">敬请期待</span>
+							<span class="lab-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+							<h3>密码生成器</h3>
+							<p>生成安全的随机密码</p>
+						</div>
+						<div class="lab-card">
+							<span class="coming-soon">敬请期待</span>
+							<span class="lab-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="20" y2="20"/><rect x="6" y="12" width="3" height="8"/><rect x="11" y="8" width="3" height="12"/><rect x="16" y="14" width="3" height="6"/></svg></span>
+							<h3>单位换算</h3>
+							<p>各种单位在线换算工具</p>
+						</div>
+					</div>
+				</div>
+
+				<!-- 实验日志 -->
+				<div class="lab-section">
+					<div class="lab-section-title">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+							<polyline points="14 2 14 8 20 8"/>
+							<line x1="16" y1="13" x2="8" y2="13"/>
+							<line x1="16" y1="17" x2="8" y2="17"/>
+							<polyline points="10 9 9 9 8 9"/>
+						</svg>
+						实验日志
+					</div>
+					<div class="timeline">
+						<div class="timeline-item">
+							<h4>实验室正式上线</h4>
+							<p>创建了实验室专属页面，收集有趣的HTML作品</p>
+							<div class="date">2025年10月</div>
+						</div>
+						<div class="timeline-item">
+							<h4>贪吃蛇游戏完成</h4>
+							<p>经典像素风贪吃蛇游戏开发完成</p>
+							<div class="date">2025年10月</div>
+						</div>
+						<div class="timeline-item">
+							<h4>俄罗斯方块完成</h4>
+							<p>经典俄罗斯方块游戏开发完成</p>
+							<div class="date">2025年10月</div>
+						</div>
+						<div class="timeline-item">
+							<h4>开始学习前端</h4>
+							<p>踏入前端的世界，开始探索HTML、CSS、JavaScript</p>
+							<div class="date">2024年</div>
+						</div>
+					</div>
+				</div>
+			</content>
+
+			<footer>
+				Billy © 2024 | This website is owned by 碧拉黎
+			</footer>
+		</div>
+	</div>
+
+	<script src="../static/js/script.js?v=9"></script>
+
+	<script>
+		// 实验室页面深色模式切换
+		(function() {
+			function getCookie(name) {
+				var value = "; " + document.cookie;
+				var parts = value.split("; " + name + "=");
+				if (parts.length == 2) return parts.pop().split(";").shift();
+			}
+			
+			function setCookie(name, value, days) {
+				var expires = "";
+				if (days) {
+					var date = new Date();
+					date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+					expires = "; expires=" + date.toUTCString();
+				}
+				document.cookie = name + "=" + (value || "") + expires + "; path=/";
+			}
+			
+			var html = document.querySelector("html");
+			var themeState = getCookie("themeState") || "Dark";
+			var Checkbox = document.getElementById("myonoffswitch");
+			
+			function changeTheme(theme) {
+				html.dataset.theme = theme;
+				setCookie("themeState", theme, 365);
+				themeState = theme;
+			}
+			
+			if (Checkbox) {
+				Checkbox.addEventListener("change", function () {
+					if (themeState == "Dark") {
+						changeTheme("Light");
+						Checkbox.checked = true;
+					} else {
+						changeTheme("Dark");
+						Checkbox.checked = false;
+					}
+				});
+				
+				if (themeState == "Dark") {
+					Checkbox.checked = false;
+				} else {
+					Checkbox.checked = true;
+				}
+			}
+			
+			changeTheme(themeState);
+		})();
+	</script>
+
+	<script>
+		// 卡片入场动画
+		document.addEventListener('DOMContentLoaded', function() {
+			const cards = document.querySelectorAll('.lab-card');
+			cards.forEach((card, index) => {
+				card.style.opacity = '0';
+				card.style.transform = 'translateY(30px)';
+				card.style.transition = 'all 0.5s ease';
+				
+				setTimeout(() => {
+					card.style.opacity = '1';
+					card.style.transform = 'translateY(0)';
+				}, 100 + index * 80);
+			});
+			
+			const timelineItems = document.querySelectorAll('.timeline-item');
+			timelineItems.forEach((item, index) => {
+				item.style.opacity = '0';
+				item.style.transform = 'translateX(-20px)';
+				item.style.transition = 'all 0.5s ease';
+				
+				setTimeout(() => {
+					item.style.opacity = '1';
+					item.style.transform = 'translateX(0)';
+				}, 300 + index * 100);
+			});
+		});
+	</script>
+</script><script>
+setTimeout(function() {
+  var textarea = document.querySelector('textarea');
+  if (textarea) {
+    var target = textarea;
+    for (var i = 0; i < 2; i++) {
+      if (target.parentElement) {
+        target = target.parentElement;
+      }
+    }
+    target.style.display = 'none';
+  }
+}, 2000);
+</script></body>
+
+</html>

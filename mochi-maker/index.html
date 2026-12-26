@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>软糯脸蛋捏捏乐</title>
+<meta name="description" content="导入喜欢的图片，把脸颊捏成 Q 弹麻糬，拉扯玩耍并录成视频或 GIF" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='26' fill='%23ffd7e0'/%3E%3Ccircle cx='21' cy='39' r='7' fill='%23ff8fab'/%3E%3Ccircle cx='43' cy='39' r='7' fill='%23ff8fab'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#f6efe9; --panel:#fff; --ink:#3a2f2a; --dim:#9a8a80;
+    --pink:#ff8fab; --pink-deep:#f2708f; --yellow:#ffd24d; --line:#ecdcd2;
+    --radius:14px; --safe-top:env(safe-area-inset-top,0px); --safe-bot:env(safe-area-inset-bottom,0px);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;height:100%;overflow:hidden;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    display:flex; flex-direction:column; height:100dvh; user-select:none; -webkit-user-select:none;
+    touch-action:manipulation;
+  }
+  button{font-family:inherit; cursor:pointer;}
+  #app{flex:1 1 auto; display:flex; flex-direction:column; min-height:0;}
+
+  /* ===== 顶部 ===== */
+  .header{flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:calc(var(--safe-top) + 10px) 14px 10px;}
+  .logo{border:0;background:none;color:var(--ink);font-weight:800;font-size:16px;letter-spacing:.02em;padding:4px 6px;}
+  .logo:active{opacity:.7;}
+  .steps{display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700;}
+  .step{border:0;background:transparent;color:var(--dim);display:inline-flex;align-items:center;gap:5px;padding:4px 6px;border-radius:8px;}
+  .step[disabled]{opacity:.45; cursor:default;}
+  .step.active{color:var(--pink-deep);}
+  .step-num{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;
+    background:var(--line);font-size:11px;}
+  .step.active .step-num{background:var(--pink);color:#fff;}
+  .step-arrow{color:var(--dim);font-weight:700;}
+
+  /* ===== 舞台 ===== */
+  .stage{position:relative; flex:1 1 auto; min-height:0; overflow:hidden; background:#efe6dd; border-radius:18px 18px 0 0; margin:0 10px;}
+  #gl{position:absolute; inset:0; width:100%; height:100%; display:block;}
+  .brush-cursor{position:absolute; border:1.5px solid var(--pink-deep); border-radius:50%; pointer-events:none; transform:translate(-50%,-50%);}
+  .tool-btn{display:inline-flex; flex-direction:column; align-items:center; gap:3px; border:0; background:transparent;
+    color:var(--ink); padding:6px 9px; border-radius:10px; font-size:11px; font-weight:700;}
+  .tool-btn:active{background:var(--line);}
+  .tool-btn.active{color:var(--pink-deep);}
+  .tool-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .view-reset{position:absolute; right:10px; bottom:10px; background:var(--panel); box-shadow:0 2px 10px rgba(80,50,40,.12); z-index:5;}
+
+  /* ===== 空状态 ===== */
+  .empty-state{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:18px;}
+  .dropcard{background:var(--panel); border-radius:20px; padding:26px 22px; max-width:340px; width:100%; text-align:center;
+    box-shadow:0 10px 30px rgba(80,50,40,.10);}
+  .dropcard-icon{width:56px;height:56px;margin:0 auto 12px;border-radius:16px;background:#fff0f3;display:flex;align-items:center;justify-content:center;}
+  .dropcard-icon svg{width:30px;height:30px;fill:none;stroke:var(--pink-deep);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .dropcard-title{font-size:17px;font-weight:800;margin:0 0 6px;}
+  .dropcard-sub{font-size:13px;color:var(--dim);margin:0 0 18px;}
+  .dropcard-actions{display:flex; flex-direction:column; gap:10px;}
+  .btn{border:0;border-radius:12px;padding:12px 16px;font-size:14.5px;font-weight:800;}
+  .btn-primary{background:var(--pink);color:#fff;}
+  .btn-primary:active{background:var(--pink-deep);}
+  .btn-ghost{background:var(--line);color:var(--ink);}
+  .btn-ghost:active{background:#e2d2c7;}
+  .btn-small{padding:8px 12px;font-size:12.5px;}
+
+  /* ===== 涂抹栏 / 游玩工具栏 ===== */
+  .paint-ui,.toolbar{position:absolute; left:0; right:0; bottom:0; z-index:6; padding:10px 12px calc(var(--safe-bot) + 10px);
+    background:linear-gradient(to top, rgba(255,255,255,.96) 60%, rgba(255,255,255,0));}
+  .hint{font-size:12.5px;color:var(--dim);text-align:center;margin:0 0 8px;}
+  .paint-bar,.toolbar{display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:center;}
+  .seg{display:inline-flex; background:var(--line); border-radius:10px; padding:3px; gap:2px;}
+  .seg button{border:0;background:transparent;border-radius:8px;padding:6px 11px;font-size:12.5px;font-weight:700;color:var(--dim);}
+  .seg button.active{background:var(--panel);color:var(--pink-deep);box-shadow:0 1px 4px rgba(80,50,40,.12);}
+  .brush-size{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:var(--dim);}
+  .brush-size input[type=range]{width:96px; accent-color:var(--pink);}
+  .paint-sep{width:1px;height:22px;background:var(--line);margin:0 4px;}
+
+  /* ===== 拖放覆盖层 ===== */
+  .drop-overlay{position:absolute; inset:0; z-index:20; background:rgba(255,143,171,.18); border:2px dashed var(--pink);
+    display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800; color:var(--pink-deep);}
+  .toast-area{position:absolute; left:0; right:0; top:12px; display:flex; flex-direction:column; align-items:center; gap:6px; z-index:30; pointer-events:none;}
+  .toast{background:rgba(58,47,42,.92);color:#fff;font-size:13px;padding:9px 14px;border-radius:12px;max-width:86%;text-align:center;}
+  .fps{position:absolute; left:8px; top:8px; font:11px monospace; color:var(--dim); z-index:5;}
+
+  /* ===== 设置面板 ===== */
+  .panel-backdrop{position:absolute; inset:0; z-index:24; background:rgba(58,47,42,.35);}
+  .panel{position:absolute; z-index:25; left:50%; bottom:0; transform:translateX(-50%); width:min(420px,100%);
+    background:var(--panel); border-radius:20px 20px 0 0; padding:18px 18px calc(var(--safe-bot) + 18px); max-height:78dvh; overflow:auto;}
+  .panel-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;}
+  .panel-head h2{font-size:16px;margin:0;}
+  .panel-sec{padding:12px 0; border-top:1px solid var(--line);}
+  .panel-sec h3{font-size:13px;color:var(--pink-deep);margin:0 0 10px;}
+  .slider-row{display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:13px; margin:10px 0;}
+  .slider-row span{flex:0 0 auto;}
+  .slider-row input[type=range]{flex:1; accent-color:var(--pink);}
+  .panel-details summary{font-size:12.5px;color:var(--dim);cursor:pointer;margin:6px 0;}
+  .note{font-size:12px;color:var(--dim);margin:8px 0 0;}
+
+  /* ===== 录制预览 ===== */
+  .preview{position:absolute; inset:0; z-index:26; background:rgba(58,47,42,.5); display:flex; align-items:center; justify-content:center; padding:18px;}
+  .preview-card{background:var(--panel); border-radius:20px; padding:20px; width:min(360px,100%); text-align:center;}
+  .preview-title{font-size:17px;margin:0 0 12px;}
+  .preview-media{background:#efe6dd;border-radius:14px;overflow:hidden;margin-bottom:14px;}
+  .preview-media img,.preview-media video{width:100%;display:block;}
+  .preview-actions{display:flex; flex-direction:column; gap:10px;}
+  .preview-note{font-size:12px;color:var(--dim);margin:10px 0 0;}
+
+  /* ===== 不支持 ===== */
+  .fatal-card{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:18px; z-index:27;}
+  [hidden]{display:none !important;}
+</style>
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <button class="logo" id="btnHome" type="button" title="回到首页">软糯脸蛋捏捏乐</button>
+      <nav class="steps" aria-label="步骤">
+        <button class="step" id="stepLoad" type="button"><span class="step-num">1</span><span>导入</span></button>
+        <span class="step-arrow">▸</span>
+        <button class="step" id="stepPaint" disabled><span class="step-num">2</span><span>涂抹</span></button>
+        <span class="step-arrow">▸</span>
+        <button class="step" id="stepPlay" disabled><span class="step-num">3</span><span>开玩</span></button>
+      </nav>
+    </header>
+
+    <main class="stage" id="stage">
+      <canvas id="gl"></canvas>
+      <div id="brushCursor" class="brush-cursor" hidden></div>
+      <button class="tool-btn view-reset" id="btnResetView" hidden>
+        <span class="tool-ico"><svg viewBox="0 0 24 24"><path d="M2.5 4.5v6H8.5"/><path d="M4.5 15a8 8 0 1 0 1.9-8.4L2.5 10.5"/></svg></span>
+        <span class="tool-label">重置视图</span>
+      </button>
+
+      <!-- ① 空状态 -->
+      <div class="empty-state" id="emptyState">
+        <div class="dropcard">
+          <div class="dropcard-icon">
+            <svg viewBox="0 0 24 24"><path d="M20.4 16.6A5 5 0 0 0 18 7.1 8 8 0 1 0 3.1 15.2"/><path d="M12 12v9"/><path d="M8.5 15.5L12 12l3.5 3.5"/></svg>
+          </div>
+          <p class="dropcard-title" id="dropTitle">把图片拖到这里</p>
+          <p class="dropcard-sub" id="dropSub">也可以选择文件或粘贴（Ctrl+V）</p>
+          <div class="dropcard-actions">
+            <button class="btn btn-primary" id="btnPick" type="button">选择图片</button>
+            <button class="btn btn-ghost" id="btnSample" type="button">用示例图玩</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ② 涂抹 -->
+      <div class="paint-ui" id="paintUi" hidden>
+        <p class="hint" id="paintHint">涂抹想变软糯的地方（双指可缩放・移动）</p>
+        <div class="paint-bar">
+          <button class="tool-btn active" id="btnBrush" title="画笔" type="button">
+            <span class="tool-ico"><svg viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></span>
+            <span class="tool-label">画笔</span>
+          </button>
+          <button class="tool-btn" id="btnEraser" title="橡皮擦" type="button">
+            <span class="tool-ico"><svg viewBox="0 0 24 24"><path d="M10 5l9 9-5 5H9l-5-5z"/><line x1="4" y1="20" x2="20" y2="20"/></svg></span>
+            <span class="tool-label">橡皮擦</span>
+          </button>
+          <div class="seg" id="brushType" title="画笔类型">
+            <button data-type="hard" class="active" type="button">清晰</button>
+            <button data-type="soft" type="button">柔和</button>
+          </div>
+          <label class="brush-size">
+            <span>粗细</span>
+            <input type="range" id="brushSize" min="0.01" max="0.20" step="0.0025" value="0.07" title="画笔大小" />
+          </label>
+          <button class="tool-btn" id="btnClearMask" title="全部清除" type="button">
+            <span class="tool-ico"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4.5A1.5 1.5 0 0 1 9.5 3h5A1.5 1.5 0 0 1 16 4.5V6"/><path d="M18.5 6l-.8 13a2 2 0 0 1-2 1.9H8.3a2 2 0 0 1-2-1.9L5.5 6"/></svg></span>
+            <span class="tool-label">全部清除</span>
+          </button>
+          <span class="paint-sep"></span>
+          <button class="btn btn-ghost btn-small" id="btnAllMochi" type="button">全部软糯</button>
+          <button class="btn btn-primary btn-small" id="btnPlay" type="button">开玩！</button>
+        </div>
+      </div>
+
+      <!-- ③ 游玩 -->
+      <div class="toolbar" id="toolbar" hidden>
+        <button class="tool-btn" id="btnChangeImage" title="更换图片" type="button">
+          <span class="tool-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15.5l-5-5L5.5 21"/></svg></span>
+          <span class="tool-label">图片</span>
+        </button>
+        <button class="tool-btn" id="btnRepaint" title="重新涂抹脸颊" type="button">
+          <span class="tool-ico"><svg viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></span>
+          <span class="tool-label">重涂</span>
+        </button>
+        <button class="tool-btn" id="btnSound" title="音效" type="button">
+          <span class="tool-ico">
+            <svg class="ico-on" viewBox="0 0 24 24"><path d="M11 5L6 9H2.5v6H6l5 4z"/><path d="M15 8.5a5 5 0 0 1 0 7"/><path d="M18 5.5a9.5 9.5 0 0 1 0 13"/></svg>
+            <svg class="ico-off" viewBox="0 0 24 24" hidden><path d="M11 5L6 9H2.5v6H6l5 4z"/><line x1="16" y1="9.5" x2="21" y2="14.5"/><line x1="21" y1="9.5" x2="16" y2="14.5"/></svg>
+          </span>
+          <span class="tool-label">声音</span>
+        </button>
+        <button class="tool-btn" id="btnRecord" title="录制" type="button">
+          <span class="tool-ico">
+            <svg class="ico-on fill" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></svg>
+            <svg class="ico-off fill" viewBox="0 0 24 24" hidden><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></svg>
+          </span>
+          <span class="tool-label">录制</span>
+        </button>
+        <button class="tool-btn" id="btnOptions" title="设置" type="button">
+          <span class="tool-ico"><svg viewBox="0 0 24 24"><line x1="5" y1="3" x2="5" y2="10"/><line x1="5" y1="14" x2="5" y2="21"/><circle cx="5" cy="12" r="2"/><line x1="12" y1="3" x2="12" y2="6"/><line x1="12" y1="10" x2="12" y2="21"/><circle cx="12" cy="8" r="2"/><line x1="19" y1="3" x2="19" y2="13"/><line x1="19" y1="17" x2="19" y2="21"/><circle cx="19" cy="15" r="2"/></svg></span>
+          <span class="tool-label">设置</span>
+        </button>
+      </div>
+
+      <div class="drop-overlay" id="dropOverlay" hidden>拖到这里！</div>
+      <div class="toast-area" id="toastArea"></div>
+      <div class="fps" id="fps" hidden></div>
+    </main>
+
+    <!-- 设置面板 -->
+    <div class="panel-backdrop" id="panelBackdrop" hidden></div>
+    <aside class="panel" id="panel" hidden aria-label="设置">
+      <div class="panel-head">
+        <h2>设置</h2>
+        <button class="tool-btn" id="btnClosePanel" aria-label="关闭" type="button">✕</button>
+      </div>
+      <section class="panel-sec">
+        <h3>软糯程度</h3>
+        <label class="slider-row"><span>柔软度</span><input type="range" id="pSoftness" min="0" max="1" step="0.01" value="0.5" /></label>
+        <details class="panel-details">
+          <summary>详细调整</summary>
+          <label class="slider-row"><span>捏取范围</span><input type="range" id="pRadius" min="0.08" max="0.40" step="0.005" value="0.22" /></label>
+          <label class="slider-row"><span>拉伸量</span><input type="range" id="pStretch" min="0.30" max="1.00" step="0.01" value="0.55" /></label>
+          <label class="slider-row"><span>晃动速度</span><input type="range" id="pFreq" min="6" max="13" step="0.1" value="9" /></label>
+          <label class="slider-row"><span>晃动次数</span><input type="range" id="pWobble" min="0" max="1" step="0.01" value="0.55" /></label>
+          <label class="slider-row"><span>鼓起</span><input type="range" id="pBulge" min="0" max="0.25" step="0.005" value="0.10" /></label>
+        </details>
+        <button class="btn btn-ghost btn-small" id="btnResetParams" type="button">恢复默认</button>
+      </section>
+      <section class="panel-sec">
+        <h3>声音</h3>
+        <label class="slider-row"><span>音量</span><input type="range" id="pVolume" min="0" max="1" step="0.01" value="0.7" /></label>
+      </section>
+      <section class="panel-sec">
+        <h3>录制</h3>
+        <div class="seg" id="recFormat">
+          <button data-fmt="video" class="active" type="button">视频</button>
+          <button data-fmt="gif" type="button">GIF</button>
+        </div>
+        <p class="note">GIF 最长 6 秒，画质会稍微粗一些</p>
+      </section>
+    </aside>
+
+    <!-- 录制确认 -->
+    <div class="preview" id="preview" hidden role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+      <div class="preview-card">
+        <h2 class="preview-title" id="previewTitle">录好了！</h2>
+        <div class="preview-media" id="previewMedia"></div>
+        <div class="preview-actions">
+          <button class="btn btn-primary" id="btnShare" type="button">分享</button>
+          <button class="btn btn-ghost" id="btnDownload" type="button">下载</button>
+        </div>
+        <p class="note preview-note" id="previewNote"></p>
+        <button class="btn btn-ghost btn-small" id="btnPreviewBack" type="button">返回</button>
+      </div>
+    </div>
+
+    <!-- 浏览器不支持 -->
+    <div class="fatal-card" id="fatalCard" hidden>
+      <div class="dropcard">
+        <p class="dropcard-title">此浏览器无法使用</p>
+        <p class="dropcard-sub">请用较新的 Chrome / Edge / Safari / Firefox 打开</p>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="fileInput" accept="image/*" hidden />
+  <script src="./gif-encoder.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
